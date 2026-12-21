@@ -1,5 +1,5 @@
 use leptos::prelude::*;
-use rustlanges_components::button::{Button, Variant as ButtonVariant};
+use rustlanges_components::button::{Variant as ButtonVariant, button_class};
 
 use crate::components::{
     challenges::DailyChallenges, channels::Channels, footer::Footer, resources::Resources,
@@ -20,11 +20,13 @@ pub fn Aprende() -> impl IntoView {
                             "Roadmap de aprendizaje, libros, guías y más. Explora todos los recursos y ¡empieza tu viaje! 🚀"
                         </p>
                     </div>
-                    <Button
-                        variant=ButtonVariant::Secondary
-                        on_click=|_| {}
-                        label="Ir al Roadmap"
-                    />
+                    <a
+                        class=button_class(ButtonVariant::Secondary, None)
+                        href="https://roadmap.sh/r?id=65368278035e8d1be72b3dec"
+                        target="_blank"
+                    >
+                        "Ir al Roadmap"
+                    </a>
                 </div>
                 <img
                     src="/assets/new/logos/logo-minified.svg"

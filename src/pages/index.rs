@@ -1,5 +1,5 @@
 use leptos::prelude::*;
-use rustlanges_components::button::{Button, Variant as ButtonVariant};
+use rustlanges_components::button::{Button, Variant as ButtonVariant, button_class};
 
 use crate::components::{
     became_sponsor::BecameSponsorSection, community_project::CommunityProjectSection,
@@ -26,12 +26,15 @@ pub fn Index() -> impl IntoView {
                         </p>
                     </div>
                     <div class="grid grid-cols-2 md:flex gap-4 md:flex-wrap max-w-full text-[14px] font-body justify-center lg:justify-start">
-                        <Button
-                            variant=ButtonVariant::Secondary
-                            class="w-full md:w-fit"
-                            on_click=|_| {}
-                            label="Aprender"
-                        />
+                        <a
+                            class=button_class(
+                                ButtonVariant::Secondary,
+                                Some("w-full md:w-fit".to_string()),
+                            )
+                            href="/aprende"
+                        >
+                            "Aprender"
+                        </a>
                         <Button
                             variant=ButtonVariant::Primary
                             class="w-full md:w-fit"
