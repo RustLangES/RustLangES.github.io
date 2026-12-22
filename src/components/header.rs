@@ -92,30 +92,28 @@ pub fn Header() -> impl IntoView {
     };
 
     view! {
-        <header
-            class="w-full
-                py-[8px]
-                px-4
-                flex
-                flex-column
-                items-center
-                justify-between
-                gap-2
-                md:px-[24px]
-                relative">
-            <div
-                class="flex
-                    justify-between
-                    items-center
-                    gap-2">
+        <header class="w-full
+        py-[8px]
+        px-4
+        flex
+        flex-column
+        items-center
+        justify-between
+        gap-2
+        md:px-[24px]
+        relative">
+            <div class="flex
+            justify-between
+            items-center
+            gap-2">
                 <Button
                     variant=Variant::Text
                     class="px-0
-                        w-auto
-                        lg:hidden
-                        flex
-                        items-center
-                        justify-center"
+                    w-auto
+                    lg:hidden
+                    flex
+                    items-center
+                    justify-center"
                     on_click=menu_handler
                     icon=(move || menu_icon()).into_any()
                 />
@@ -158,11 +156,10 @@ pub fn Header() -> impl IntoView {
                         icon=(move || theme_switcher_icon()).into_any()
                     />
 
-                    <div
-                        class="grid
-                            grid-cols-2
-                            gap-[8px]
-                            w-full">
+                    <div class="grid
+                    grid-cols-2
+                    gap-[8px]
+                    w-full">
                         <a href=BOOK_PATH target="_blank" rel="noopener noreferrer">
                             <Button
                                 class="w-full"
@@ -200,11 +197,10 @@ pub fn Header() -> impl IntoView {
                     {move || logo()}
                 </a>
             </div>
-            <div
-                class="flex
-                    flex-column
-                    gap-[24px]
-                    items-center">
+            <div class="flex
+            flex-column
+            gap-[24px]
+            items-center">
                 <nav class="gap-[16px] hidden lg:flex">
                     <a href="/" class=move || format!("font-semibold {}", nav_link_class("/"))>
                         Inicio
