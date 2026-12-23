@@ -74,6 +74,7 @@ reqwest = { version = "0.13.4", features = [
     "json",
     "rustls",
 ], default-features = false }
+dotenvy = "0.15.7"
 
 [package.metadata.leptos]
 # The name used by wasm-bindgen/cargo-leptos for the JS/WASM bundle. Defaults to the crate name
