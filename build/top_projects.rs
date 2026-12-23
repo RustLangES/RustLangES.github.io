@@ -12,6 +12,7 @@ struct TopProject {
     link: String,
     stars: Option<u32>,
     contributors: Vec<GithubContributor>,
+    topics: Vec<String>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -26,6 +27,7 @@ struct GithubRepo {
     html_url: String,
     description: Option<String>,
     stargazers_count: u32,
+    topics: Vec<String>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -90,6 +92,7 @@ fn fetch() -> Result<Vec<TopProject>, Box<dyn Error>> {
                 .filter(|c| c.kind == "User" && !excluded.contains(&c.login))
                 .take(4)
                 .collect(),
+            topics: repo.topics,
         });
     }
 
@@ -124,6 +127,7 @@ fn random_extra_projects(extra_projects: &[ProjectItem]) -> Vec<TopProject> {
             link: p.link.clone(),
             stars: None,
             contributors: github_user_from_link(&p.button_link).into_iter().collect(),
+            topics: p.topics.clone().unwrap_or_default(),
         })
         .collect::<Vec<_>>();
 
@@ -162,6 +166,7 @@ fn write(projects: &[TopProject]) {
             link,
             stars,
             contributors,
+            topics,
         } = project;
         let contributors = contributors
             .iter()
@@ -183,6 +188,7 @@ fn write(projects: &[TopProject]) {
         link: {link:?},
         stars: {stars:?},
         contributors: &[{contributors}],
+        topics: &{topics:?}
     }},"#
         )
         .expect("No se pudo escribir un proyecto en top_projects.rs");

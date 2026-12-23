@@ -1,5 +1,5 @@
 use leptos::prelude::*;
-use rustlanges_components::{avatar::Avatar, card::Card, icons::Github};
+use rustlanges_components::{avatar::Avatar, card::Card, icons::Github, tag::Tag};
 
 use crate::models::GithubUser;
 
@@ -12,6 +12,7 @@ pub fn ProjectCard(
     #[prop()] label: AnyView,
     #[prop(optional, default = "")] badge_color: &'static str,
     #[prop(optional)] link: Option<&'static str>,
+    #[prop(optional)] topics: Option<&'static [&'static str]>,
 ) -> impl IntoView {
     let avatars = users
         .iter()
@@ -38,16 +39,26 @@ pub fn ProjectCard(
                     <h3 class="text-h4">{title}</h3>
                     <p class="text-paragraph-1">{description}</p>
                 </div>
-                <div class="flex items-center justify-between [&>*]:-ml-2">
-                    <div class="flex items-center justify-center ">{avatars}</div>
+                <div class="flex flex-col items-center justify-between [&>*]:-ml-2">
+                    <div class="flex gap-2 flex-wrap">
+                        {topics
+                            .iter()
+                            .map(|kind|
+                               kind.iter().map(|topic| view! { <Tag label=format!("#{topic}") /> } ).collect_view() )
+                            .collect_view()}
+                    </div>
+                    <div class="w-full flex items-center justify-between [&>*]:-ml-2">
+                        <div class="flex items-center justify-center ">{avatars}</div>
 
-                    <a
-                        class="rounded-full border border-black dark:border-white p-1"
-                        href=link
-                        target="_blank"
-                    >
-                        <Github size=40 />
-                    </a>
+                        <a
+                            class="rounded-full border border-black dark:border-white p-1"
+                            href=link
+                            target="_blank"
+                        >
+                            <Github size=40 />
+                        </a>
+                    </div>
+
                 </div>
             </Card>
         </div>

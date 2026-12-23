@@ -16,6 +16,7 @@ pub struct ProjectItem {
     pub button_text: String,
     pub brand_as_letter: bool,
     pub button_bg_color: String,
+    pub topics: Option<Vec<String>>,
 }
 
 fn iter_dir(path: &Path, mut callback: impl FnMut(DirEntry, Metadata)) {
@@ -75,7 +76,10 @@ pub fn generate(path: &Path) -> Vec<ProjectItem> {
             button_text,
             brand_as_letter,
             button_bg_color,
+            topics,
         } = t;
+        let topic_string = topics.unwrap_or_default();
+
         let brand_src = brand_src.replace("./", "/gen_assets/");
         write!(
             out,
@@ -90,6 +94,7 @@ pub fn generate(path: &Path) -> Vec<ProjectItem> {
         button_text: "{button_text}",
         brand_as_letter: {brand_as_letter},
         button_bg_color: "{button_bg_color}",
+        topics: &{topic_string:?}
     }},"#
         )
         .unwrap();

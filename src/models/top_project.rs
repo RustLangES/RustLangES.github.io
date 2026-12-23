@@ -7,4 +7,5 @@ pub struct TopProject {
     pub link: &'static str,
     pub stars: Option<u32>,
     pub contributors: &'static [GithubUser],
+    pub topics: &'static [&'static str],
 }
