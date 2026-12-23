@@ -44,8 +44,7 @@ pub fn ProjectCard(
                         {topics
                             .iter()
                             .map(|kind| {
-                                kind
-                                    .iter()
+                                kind.iter()
                                     .map(|topic| view! { <Tag label=format!("#{topic}") /> })
                                     .collect_view()
                             })
