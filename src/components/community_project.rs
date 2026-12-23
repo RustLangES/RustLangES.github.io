@@ -87,6 +87,7 @@ pub fn CommunityProjectSection(#[prop(into, default = false)] with_price: bool) 
                                             description=project.description
                                             badge_color=*badge_color
                                             link=project.link
+                                            topics=project.topics
                                         />
                                     }
                                 })

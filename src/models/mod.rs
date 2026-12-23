@@ -28,6 +28,7 @@ pub struct ProjectItem {
     pub button_text: &'static str,
     pub brand_as_letter: bool,
     pub button_bg_color: &'static str,
+    pub topics: &'static [&'static str],
 }
 
 #[derive(PartialEq)]
