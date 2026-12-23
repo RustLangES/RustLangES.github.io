@@ -43,8 +43,12 @@ pub fn ProjectCard(
                     <div class="flex gap-2 flex-wrap">
                         {topics
                             .iter()
-                            .map(|kind|
-                               kind.iter().map(|topic| view! { <Tag label=format!("#{topic}") /> } ).collect_view() )
+                            .map(|kind| {
+                                kind
+                                    .iter()
+                                    .map(|topic| view! { <Tag label=format!("#{topic}") /> })
+                                    .collect_view()
+                            })
                             .collect_view()}
                     </div>
                     <div class="w-full flex items-center justify-between [&>*]:-ml-2">
