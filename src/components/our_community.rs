@@ -24,26 +24,26 @@ pub fn OurCommunitySection() -> impl IntoView {
                 </div>
 
                 <div class="flex flex-col md:flex-row justify-center items-stretch gap-4 w-full md:w-auto max-w-full md:flex-wrap">
-                    <Card class="flex flex-col items-center justify-center gap-3 py-8 md:min-w-64 text-center">
+                    <Card class="flex flex-col items-center justify-center gap-3 py-8 md:min-w-64 text-center max-w-md">
                         <div class="bg-primary-300 border border-black rounded-xl p-2 text-black">
                             <Roadmap size=28 class="text-black" />
                         </div>
                         <h3 class="text-h4">Roadmap de Aprendizaje</h3>
-                        <p class="text-paragraph-1">Descripción</p>
+                        <p class="text-paragraph-1">Hemos diseñado un plan de estudio para que puedas dominar el lenguaje de programación Rust</p>
                     </Card>
-                    <Card class="flex flex-col items-center justify-center gap-3 py-8 md:min-w-64 text-center">
+                    <Card class="flex flex-col items-center justify-center gap-3 py-8 md:min-w-64 text-center max-w-md">
                         <div class="bg-primary-300 border border-black rounded-xl p-2 text-black">
                             <Book size=28 class="text-black" />
                         </div>
                         <h3 class="text-h4">Libros y Guías traducidos</h3>
-                        <p class="text-paragraph-1">Descripción</p>
+                        <p class="text-paragraph-1">Estuvimos seleccionando algunos libros y recursos para que puedas leer y compartir</p>
                     </Card>
-                    <Card class="flex flex-col items-center justify-center gap-3 py-8 md:min-w-64 text-center">
+                    <Card class="flex flex-col items-center justify-center gap-3 py-8 md:min-w-64 text-center max-w-md">
                         <div class="bg-primary-300 border border-black rounded-xl p-2 text-black">
                             <Project size=28 class="text-black" />
                         </div>
                         <h3 class="text-h4">Proyectos Open Source</h3>
-                        <p class="text-paragraph-1">Descripción</p>
+                        <p class="text-paragraph-1">La comunidad se enorgullese de sus proyectos open source, creemos en la importancia de trabajar juntos</p>
                     </Card>
                 </div>
 
