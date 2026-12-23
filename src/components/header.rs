@@ -59,10 +59,28 @@ pub fn Header() -> impl IntoView {
 
     let active_link_class = move |link: &str| {
         if path() == format!("{link:?}") {
-            "font-bold text-red-500 dark:text-orange-300"
+            "font-bold
+            text-red-500
+            dark:text-orange-300"
         } else {
             ""
         }
+    };
+
+    let nav_link_class = move |link: &str| {
+        format!(
+            "{} {}",
+            "font-semibold relative px-3 py-1.5
+                 before:absolute before:right-0 before:bottom-0 before:block before:w-0 before:h-0
+                 before:border-b-2 before:border-r-2 before:border-transparent
+                 before:transition-all before:duration-300 before:ease-[ease]
+                 after:absolute after:top-0 after:left-0 after:block after:w-0 after:h-0
+                 after:border-t-2 after:border-l-2 after:border-transparent
+                 after:transition-all after:duration-300 after:ease-[ease]
+                 hover:before:w-2.5 hover:before:h-2.5 hover:before:border-[#A6A6A6]
+                 hover:after:w-2.5 hover:after:h-2.5 hover:after:border-[#A6A6A6]",
+            active_link_class(link),
+        )
     };
 
     let theme_handler = move |_| {
@@ -74,33 +92,61 @@ pub fn Header() -> impl IntoView {
     };
 
     view! {
-        <header class="w-full py-[8px] px-4 flex flex-column items-center justify-between gap-2 md:px-[24px] relative">
-            <div class="flex justify-between items-center gap-2">
+        <header class="w-full
+        py-[8px]
+        px-4
+        flex
+        flex-column
+        items-center
+        justify-between
+        gap-2
+        md:px-[24px]
+        relative">
+            <div class="flex
+            justify-between
+            items-center
+            gap-2">
                 <Button
                     variant=Variant::Text
-                    class="px-0 w-auto lg:hidden flex items-center justify-center"
+                    class="px-0
+                    w-auto
+                    lg:hidden
+                    flex
+                    items-center
+                    justify-center"
                     on_click=menu_handler
                     icon=(move || menu_icon()).into_any()
                 />
                 <div class=move || {
                     format!(
-                        "lg:hidden absolute top-full left-0 w-full bg-white dark:bg-dark flex flex-col gap-[32px] p-[16px] z-50 {}",
+                        "lg:hidden
+                        absolute
+                        top-full
+                        left-0
+                        w-full
+                        bg-white
+                        dark:bg-dark
+                        flex
+                        flex-col
+                        gap-[32px]
+                        p-[16px]
+                        z-50 {}",
                         if menu_open() { "flex" } else { "hidden" },
                     )
                 }>
-                    <a href="/" class=move || active_link_class("/")>
+                    <a href="/" class=move || nav_link_class("/")>
                         Inicio
                     </a>
-                    <a href="/aprende" class=move || active_link_class("/aprende")>
+                    <a href="/aprende" class=move || nav_link_class("/aprende")>
                         Aprende Rust
                     </a>
-                    <a href="/comunidad" class=move || active_link_class("/comunidad")>
+                    <a href="/comunidad" class=move || nav_link_class("/comunidad")>
                         Comunidad
                     </a>
-                    <a href="/eventos" class=move || active_link_class("/eventos")>
+                    <a href="/eventos" class=move || nav_link_class("/eventos")>
                         Eventos
                     </a>
-                    <a href="/blog" class=move || active_link_class("/blog")>
+                    <a href="/blog" class=move || nav_link_class("/blog")>
                         Blog
                     </a>
 
@@ -110,7 +156,10 @@ pub fn Header() -> impl IntoView {
                         icon=(move || theme_switcher_icon()).into_any()
                     />
 
-                    <div class="grid grid-cols-2 gap-[8px] w-full">
+                    <div class="grid
+                    grid-cols-2
+                    gap-[8px]
+                    w-full">
                         <a href=BOOK_PATH target="_blank" rel="noopener noreferrer">
                             <Button
                                 class="w-full"
@@ -134,7 +183,11 @@ pub fn Header() -> impl IntoView {
                 <div
                     class=move || {
                         format!(
-                            "fixed inset-0 bg-black/50 z-40 lg:hidden {}",
+                            "fixed
+                            inset-0
+                            bg-black/50
+                            z-40
+                            lg:hidden {}",
                             if menu_open() { "block" } else { "hidden" },
                         )
                     }
@@ -144,32 +197,35 @@ pub fn Header() -> impl IntoView {
                     {move || logo()}
                 </a>
             </div>
-            <div class="flex flex-column gap-[24px] items-center">
+            <div class="flex
+            flex-column
+            gap-[24px]
+            items-center">
                 <nav class="gap-[16px] hidden lg:flex">
-                    <a href="/" class=move || format!("font-semibold {}", active_link_class("/"))>
+                    <a href="/" class=move || format!("font-semibold {}", nav_link_class("/"))>
                         Inicio
                     </a>
                     <a
                         href="/aprende"
-                        class=move || format!("font-semibold {}", active_link_class("/aprende"))
+                        class=move || format!("font-semibold {}", nav_link_class("/aprende"))
                     >
                         Aprende Rust
                     </a>
                     <a
                         href="/comunidad"
-                        class=move || format!("font-semibold {}", active_link_class("/comunidad"))
+                        class=move || format!("font-semibold {}", nav_link_class("/comunidad"))
                     >
                         Comunidad
                     </a>
                     <a
                         href="/eventos"
-                        class=move || format!("font-semibold {}", active_link_class("/eventos"))
+                        class=move || format!("font-semibold {}", nav_link_class("/eventos"))
                     >
                         Eventos
                     </a>
                     <a
                         href="/blog"
-                        class=move || format!("font-semibold {}", active_link_class("/blog"))
+                        class=move || format!("font-semibold {}", nav_link_class("/blog"))
                     >
                         Blog
                     </a>
