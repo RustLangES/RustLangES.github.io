@@ -10,6 +10,9 @@ use std::{fs, io::Write, path::Path};
 fn main() {
     println!("cargo:rerun-if-changed=extras");
     println!("cargo:rerun-if-changed=src/extras/top_projects.rs");
+    println!("cargo:rerun-if-changed=.env");
+
+    let _ = dotenvy::from_path(".env");
 
     let folders = fs::read_dir("extras").unwrap();
     if let Err(e) = fs::create_dir("src/extras")

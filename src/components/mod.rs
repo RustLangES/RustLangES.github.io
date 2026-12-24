@@ -20,6 +20,8 @@ pub mod community_project;
 pub mod contributor_card;
 pub mod contributors;
 pub mod footer;
+pub mod join_button;
+pub mod join_dialog;
 pub mod next_events;
 pub mod on_site_events;
 pub mod other_communities;

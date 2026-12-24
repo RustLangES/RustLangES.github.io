@@ -1,5 +1,5 @@
 use leptos::prelude::*;
-use rustlanges_components::button::{Button, Variant as ButtonVariant};
+use rustlanges_components::button::{Variant as ButtonVariant, button_class};
 
 #[component]
 pub fn StayUpDate() -> impl IntoView {
@@ -15,12 +15,16 @@ pub fn StayUpDate() -> impl IntoView {
                         <span class="font-bold">eventos y actividades en linea</span>
                         en los que puedes participar en nuestro Discord
                     </p>
-                    <Button
-                        variant=ButtonVariant::Secondary
-                        on_click=|_| {}
-                        class="text-heading-4 font-heading-4 font-semibold"
-                        label="¡Únete!"
-                    />
+                    <a
+                        class=button_class(
+                            ButtonVariant::Secondary,
+                            Some("text-heading-4 font-heading-4 font-semibold".to_string()),
+                        )
+                        href="https://discord.rustlang-es.org"
+                        target="_blank"
+                    >
+                        "¡Únete!"
+                    </a>
                 </div>
                 <div>
                     <img src="/assets/stay_up_date.png" />

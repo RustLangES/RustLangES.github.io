@@ -1,7 +1,7 @@
 use leptos::prelude::*;
 use rustlanges_components::{
     avatar::Avatar,
-    button::{Button, Variant as ButtonVariant},
+    button::{Variant as ButtonVariant, button_class},
 };
 
 use crate::{
@@ -62,12 +62,16 @@ pub fn Communities() -> impl IntoView {
                             </p>
                         </div>
                         <div class="flex gap-4 flex-wrap w-full not-md:justify-center not-md:items-center">
-                            <Button
-                                variant=ButtonVariant::Primary
-                                class="bg-light font-body"
-                                on_click=|_| {}
-                                label="¡Únete a la Comunidad!"
-                            />
+                            <a
+                                class=button_class(
+                                    ButtonVariant::Primary,
+                                    Some("bg-light font-body".to_string()),
+                                )
+                                href="https://discord.rustlang-es.org"
+                                target="_blank"
+                            >
+                                "¡Únete a la Comunidad!"
+                            </a>
                         </div>
                     </div>
                     <div>
