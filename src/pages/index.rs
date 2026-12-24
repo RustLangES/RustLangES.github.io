@@ -1,9 +1,10 @@
 use leptos::prelude::*;
-use rustlanges_components::button::{Button, Variant as ButtonVariant, button_class};
+use rustlanges_components::button::{Variant as ButtonVariant, button_class};
 
 use crate::components::{
     became_sponsor::BecameSponsorSection, community_project::CommunityProjectSection,
-    footer::Footer, our_community::OurCommunitySection, our_sponsors::OurSponsorsSection,
+    footer::Footer, join_button::JoinButton, our_community::OurCommunitySection,
+    our_sponsors::OurSponsorsSection,
 };
 
 #[allow(unused_variables)]
@@ -35,12 +36,7 @@ pub fn Index() -> impl IntoView {
                         >
                             "Aprender"
                         </a>
-                        <Button
-                            variant=ButtonVariant::Primary
-                            class="w-full md:w-fit"
-                            on_click=|_| {}
-                            label="Súmate"
-                        />
+                        <JoinButton class="w-full md:w-fit".to_string() />
                     </div>
                 </div>
                 <div class="w-full max-w-sm md:w-auto md:max-w-none">
