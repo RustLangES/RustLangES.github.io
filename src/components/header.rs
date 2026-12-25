@@ -1,7 +1,10 @@
 use crate::{
     components::{
-        BOOK_PATH, icons::{NewLogoRustDarkPageIcon, NewLogoRustLightPageIcon}, join_button::JoinButton,
-    }, context::theme_provider::{Theme, use_theme},
+        BOOK_PATH,
+        icons::{NewLogoRustDarkPageIcon, NewLogoRustLightPageIcon},
+        join_button::JoinButton,
+    },
+    context::theme_provider::{Theme, use_theme},
 };
 use leptos::prelude::*;
 use leptos_use::{use_media_query, use_window};

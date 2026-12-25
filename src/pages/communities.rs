@@ -6,8 +6,10 @@ use rustlanges_components::{
 
 use crate::{
     components::{
-        community_project::CommunityProjectSection, contributors::Contributors, footer::Footer, join_button::JoinButton, other_communities::OtherCommunities, why_rust::WhyRust,
-    }, models::GithubUser,
+        community_project::CommunityProjectSection, contributors::Contributors, footer::Footer,
+        join_button::JoinButton, other_communities::OtherCommunities, why_rust::WhyRust,
+    },
+    models::GithubUser,
 };
 
 #[component]

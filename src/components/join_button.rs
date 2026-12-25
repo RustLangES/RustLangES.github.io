@@ -4,9 +4,9 @@ use rustlanges_components::button::{Button, Variant as ButtonVariant};
 
 #[island]
 pub fn JoinButton(
-    title: String, 
-    #[prop(into, optional)] label_inside: Option<String>, 
-    class: String
+    title: String,
+    #[prop(into, optional)] label_inside: Option<String>,
+    class: String,
 ) -> impl IntoView {
     let dialog_ref = NodeRef::<html::Dialog>::new();
 

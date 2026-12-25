@@ -12,7 +12,9 @@ use super::{
 #[component]
 pub fn JoinDialog(title: String, dialog_ref: NodeRef<html::Dialog>) -> impl IntoView {
     let close_action = move |e: MouseEvent| {
-        if e.target() == e.current_target() && let Some(dialog) = dialog_ref.get() {
+        if e.target() == e.current_target()
+            && let Some(dialog) = dialog_ref.get()
+        {
             dialog.close();
         }
     };
