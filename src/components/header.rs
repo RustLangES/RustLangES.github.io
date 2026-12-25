@@ -1,9 +1,7 @@
 use crate::{
     components::{
-        BOOK_PATH, JOIN_PATH,
-        icons::{NewLogoRustDarkPageIcon, NewLogoRustLightPageIcon},
-    },
-    context::theme_provider::{Theme, use_theme},
+        BOOK_PATH, icons::{NewLogoRustDarkPageIcon, NewLogoRustLightPageIcon}, join_button::JoinButton,
+    }, context::theme_provider::{Theme, use_theme},
 };
 use leptos::prelude::*;
 use leptos_use::{use_media_query, use_window};
@@ -168,14 +166,11 @@ pub fn Header() -> impl IntoView {
                                 on_click=|_| {}
                             />
                         </a>
-                        <a href=JOIN_PATH target="_blank" rel="noopener noreferrer">
-                            <Button
-                                class="w-full"
-                                variant=Variant::Primary
-                                label="¡Únete!"
-                                on_click=move |_| {}
-                            />
-                        </a>
+                        <JoinButton
+                            title="¡Únete!".to_string()
+                            label_inside="Únete a".to_string()
+                            class="w-full md:w-fit".to_string()
+                        />
                     </div>
                     <hr />
                     <p class="text-center opacity-50">Comunidad - Rust Lang en Español</p>
@@ -240,9 +235,11 @@ pub fn Header() -> impl IntoView {
                         <Button variant=Variant::Secondary label="El Libro" on_click=|_| {} />
                     </a>
 
-                    <a href=JOIN_PATH target="_blank" rel="noopener noreferrer">
-                        <Button variant=Variant::Primary label="¡Únete!" on_click=move |_| {} />
-                    </a>
+                    <JoinButton
+                        title="¡Únete!".to_string()
+                        label_inside="Únete a".to_string()
+                        class="w-full md:w-fit".to_string()
+                    />
 
                     <Button
                         variant=Variant::Icon
