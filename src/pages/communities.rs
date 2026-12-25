@@ -102,7 +102,7 @@ pub fn Communities() -> impl IntoView {
             </div>
         </section>
         <WhyRust />
-        <CommunityProjectSection with_price=true />
+        <CommunityProjectSection with_price=false />
         <Contributors />
         <OtherCommunities />
         <Footer />

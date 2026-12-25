@@ -48,7 +48,7 @@ pub fn OurCommunitySection() -> impl IntoView {
                         </div>
                         <h3 class="text-h4">Proyectos Open Source</h3>
                         <p class="text-paragraph-1">
-                            La comunidad se enorgullese de sus proyectos open source, creemos en la importancia de trabajar juntos
+                            La comunidad se enorgullece de sus proyectos open source, creemos en la importancia de trabajar juntos
                         </p>
                     </Card>
                 </div>
