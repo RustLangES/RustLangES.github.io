@@ -22,6 +22,7 @@ pub mod contributors;
 pub mod footer;
 pub mod join_button;
 pub mod join_dialog;
+pub mod join_link;
 pub mod next_events;
 pub mod on_site_events;
 pub mod other_communities;

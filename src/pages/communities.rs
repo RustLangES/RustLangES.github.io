@@ -7,7 +7,7 @@ use rustlanges_components::{
 use crate::{
     components::{
         community_project::CommunityProjectSection, contributors::Contributors, footer::Footer,
-        other_communities::OtherCommunities, why_rust::WhyRust,
+        join_button::JoinButton, other_communities::OtherCommunities, why_rust::WhyRust,
     },
     models::GithubUser,
 };
@@ -62,16 +62,14 @@ pub fn Communities() -> impl IntoView {
                             </p>
                         </div>
                         <div class="flex gap-4 flex-wrap w-full not-md:justify-center not-md:items-center">
-                            <a
+                            <JoinButton
+                                title="¡Únete a la Comunidad!".to_string()
+                                label_inside="¡Únete a la Comunidad!".to_string()
                                 class=button_class(
                                     ButtonVariant::Primary,
                                     Some("bg-light font-body".to_string()),
                                 )
-                                href="https://discord.rustlang-es.org"
-                                target="_blank"
-                            >
-                                "¡Únete a la Comunidad!"
-                            </a>
+                            />
                         </div>
                     </div>
                     <div>

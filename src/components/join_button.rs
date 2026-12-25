@@ -1,11 +1,13 @@
-use leptos::{html, prelude::*};
-use rustlanges_components::{
-    button::{Button, Variant as ButtonVariant}
-};
 use super::join_dialog::JoinDialog;
+use leptos::{html, prelude::*};
+use rustlanges_components::button::{Button, Variant as ButtonVariant};
 
 #[island]
-pub fn JoinButton(class: String) -> impl IntoView {
+pub fn JoinButton(
+    title: String,
+    #[prop(into, optional)] label_inside: Option<String>,
+    class: String,
+) -> impl IntoView {
     let dialog_ref = NodeRef::<html::Dialog>::new();
 
     view! {
@@ -17,9 +19,8 @@ pub fn JoinButton(class: String) -> impl IntoView {
                     let _ = dialog.show_modal();
                 }
             }
-            label="Súmate"
+            label=title.clone()
         />
-        <JoinDialog dialog_ref />
+        <JoinDialog title=label_inside.unwrap_or(format!("{title} a")) dialog_ref />
     }
 }
-

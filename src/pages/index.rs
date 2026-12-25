@@ -11,7 +11,7 @@ use crate::components::{
 #[component]
 pub fn Index() -> impl IntoView {
     let (gcount, wcount) = signal(20);
-    //  xl:max-w-[110rem]
+
     view! {
         <div class="w-full md:min-h-[65dvh] py-12 md:py-0 rustlang-es-background dark:bg-[#F04906] text-akira flex items-center justify-center">
             <div class="w-full container desktop:max-w-desktop px-4 flex flex-col md:flex-row items-center justify-center m-auto gap-8 lg:gap-0">
@@ -36,7 +36,10 @@ pub fn Index() -> impl IntoView {
                         >
                             "Aprender"
                         </a>
-                        <JoinButton class="w-full md:w-fit".to_string() />
+                        <JoinButton
+                            title="Súmate".to_string()
+                            class="w-full md:w-fit".to_string()
+                        />
                     </div>
                 </div>
                 <div class="w-full max-w-sm md:w-auto md:max-w-none">
