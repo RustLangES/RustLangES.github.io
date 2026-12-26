@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - main
+      - riir
     paths:
       - '.github/workflows/pages.yml'
       - 'src/**.rs'
@@ -25,20 +25,29 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           submodules: "recursive"
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: nightly-2024-02-12
+          toolchain: nightly-2026-08-05
           target: wasm32-unknown-unknown
 
       - uses: Swatinem/rust-cache@v2
+      - uses: cargo-bins/cargo-binstall@main
+      - name: Install Cargo-Leptos
+        run: cargo binstall --disable-telemetry --no-confirm cargo-leptos@0.3.2
+      
+      - uses: pnpm/setup@v3
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 25
+          cache: pnpm
       - uses: davidB/rust-cargo-make@v1
 
       - name: Pre Build
         run: |
-          npm i
+          cargo make setup
       - name: Build
         env:
           COLLABORATORS_API_TOKEN: ${{ secrets.COLLABORATORS_API_TOKEN }}
@@ -46,6 +55,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
+          name: site
           path: ./dist
 
   deploy:
@@ -53,9 +63,12 @@ jobs:
     needs: build
     steps:
       - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy ./artifact --project-name=homepage
+          command: pages deploy ./site --project-name=homepage --branch=main
