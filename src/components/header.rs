@@ -144,13 +144,15 @@ pub fn Header() -> impl IntoView {
                     <a href="/comunidad" class=move || nav_link_class("/comunidad")>
                         Comunidad
                     </a>
-                    {#[cfg(feature = "events")]
-                        view!{ 
-                        <a href="/eventos" class=move || nav_link_class("/eventos")>
-                            Eventos
-                        </a>
-                    }}
-                    <a href="/blog" class=move || nav_link_class("/blog")>
+                    {
+                        #[cfg(feature = "events")]
+                        view! {
+                            <a href="/eventos" class=move || nav_link_class("/eventos")>
+                                Eventos
+                            </a>
+                        }
+                    }
+                    <a href="https://blog.rustlang-es.org" class=move || nav_link_class("/blog")>
                         Blog
                     </a>
 
@@ -220,16 +222,19 @@ pub fn Header() -> impl IntoView {
                     </a>
                     {
                         #[cfg(feature = "events")]
-                        view!{
-                        <a
-                            href="/eventos"
-                            class=move || format!("font-semibold {}", nav_link_class("/eventos"))
-                        >
-                            Eventos
-                        </a>
-                    }}
+                        view! {
+                            <a
+                                href="/eventos"
+                                class=move || {
+                                    format!("font-semibold {}", nav_link_class("/eventos"))
+                                }
+                            >
+                                Eventos
+                            </a>
+                        }
+                    }
                     <a
-                        href="/blog"
+                        href="https://blog.rustlang-es.org"
                         class=move || format!("font-semibold {}", nav_link_class("/blog"))
                     >
                         Blog
