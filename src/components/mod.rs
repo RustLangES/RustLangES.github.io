@@ -36,6 +36,7 @@ pub mod resource_explorer;
 pub mod resources;
 pub mod sponsor_block;
 pub mod stay_up_date;
+pub mod under_construction_button;
 pub mod why_rust;
 
 const BOOK_PATH: &str = "https://book.rustlang-es.org/";

@@ -1,5 +1,5 @@
+use crate::components::under_construction_button::UnderConstructionButton;
 use leptos::prelude::*;
-use rustlanges_components::button::{Button, Variant as ButtonVariant};
 
 #[component]
 pub fn AdSection() -> impl IntoView {
@@ -21,11 +21,9 @@ pub fn AdSection() -> impl IntoView {
                     </p>
                 </div>
                 <div class="flex w-full justify-center items-center">
-                    <Button
-                        variant=ButtonVariant::Secondary
-                        on_click=|_| {}
-                        class="text-heading-4 font-heading-4 font-semibold"
+                    <UnderConstructionButton
                         label="¡Quiero publicitar!"
+                        class="text-heading-4 font-heading-4 font-semibold"
                     />
                 </div>
             </div>
