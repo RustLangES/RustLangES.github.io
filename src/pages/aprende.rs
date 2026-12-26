@@ -29,9 +29,9 @@ pub fn Aprende() -> impl IntoView {
                     </a>
                 </div>
                 <img
-                    src="/assets/new/logos/logo-minified.svg"
-                    alt=""
-                    class="w-40 tablet:w-56 md:w-auto md:max-w-3xs lg:max-w-md"
+                    src="/assets/new/logos/logo-minified-a.svg"
+                    alt="Aprende Rust en Español"
+                    class="w-full md:w-auto md:min-w-xs lg:min-w-sm xl:min-w-lg"
                 />
             </div>
         </div>

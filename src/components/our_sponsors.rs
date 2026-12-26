@@ -172,7 +172,7 @@ pub fn OurSponsorsSection() -> impl IntoView {
                 </p>
 
                 <div>
-                    <img src="/assets/new/logos/ferris-hero.png" alt="" class="w-60 md:w-[300px]" />
+                    <img src="/assets/new/logos/ferris-hero.svg" alt="" class="w-60 md:w-[300px]" />
                 </div>
 
                 // What the hell???

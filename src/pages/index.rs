@@ -44,8 +44,8 @@ pub fn Index() -> impl IntoView {
                 </div>
                 <div class="w-full max-w-sm md:w-auto md:max-w-none">
                     <img
-                        src="/assets/new/logos/ferris-hero.png"
-                        alt=""
+                        src="/assets/new/logos/ferris-hero.svg"
+                        alt="Rust Lang en Español les da la bienvenida"
                         class="w-full md:w-auto md:min-w-xs lg:min-w-sm xl:min-w-lg"
                     />
                 </div>
