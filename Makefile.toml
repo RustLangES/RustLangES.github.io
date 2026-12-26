@@ -9,6 +9,7 @@ skip_crate_env_info = true
 alias = "serve"
 
 [tasks.setup]
+dependencies = ["get-sitemap"]
 script = '''
 git submodule update --init --recursive
 pnpm install --ignore-scripts
