@@ -1,6 +1,8 @@
 use leptos::prelude::*;
 use rustlanges_components::button::{Button, Variant as ButtonVariant};
 
+use crate::components::under_construction_button::UnderConstructionButton;
+
 #[allow(non_snake_case)]
 pub fn DailyChallenges() -> impl IntoView {
     view! {
@@ -14,21 +16,18 @@ pub fn DailyChallenges() -> impl IntoView {
                                 Encuentra más ejemplos de aplicación de Rust practicando con nuestros retos diarios
                             </p>
                         </div>
-                        <Button
+                        <UnderConstructionButton
+                            label="Practicar"
                             variant=ButtonVariant::Primary
                             class="bg-primary-500 hidden md:block"
-                            on_click=|_| {}
-                            label="Practicar"
                         />
                     </div>
                     <div class="md:w-1/2 flex flex-col justify-center items-center">
                         <img src="/assets/new/images/clippy-example.png" class="rounded-xl" />
-
-                        <Button
+                        <UnderConstructionButton
+                            label="Practicar"
                             variant=ButtonVariant::Primary
                             class="bg-primary-500 md:hidden mt-4"
-                            on_click=|_| {}
-                            label="Practicar"
                         />
                     </div>
                 </div>
