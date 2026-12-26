@@ -53,6 +53,7 @@ ssr = [
     "leptos-use/actix",
 ]
 development = []
+events = []
 
 # Defines a size-optimized profile for the WASM bundle in release mode
 [profile.wasm-release]

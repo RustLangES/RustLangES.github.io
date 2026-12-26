@@ -1,6 +1,11 @@
 use crate::context::theme_provider::ThemeProvider;
 use leptos::prelude::*;
 use leptos_meta::{MetaTags, provide_meta_context};
+#[cfg(not(feature = "events"))]
+use leptos_router::{MatchNestedRoutes};
+#[cfg(feature = "events")]
+use leptos_router::any_nested_route::AnyNestedRoute;
+
 use leptos_router::{
     components::{Route, Router, Routes},
     path,
@@ -8,8 +13,14 @@ use leptos_router::{
 
 use crate::{
     components::{HeadInformation, Header},
-    pages::{Aprende, Blog, Communities, Contributors, Events, Index},
+    pages::{Aprende, Blog, Communities, Contributors, Index},
 };
+
+#[cfg(feature = "events")]
+use leptos_router::components::ParentRoute;
+#[cfg(feature = "events")]
+use crate::pages::Events;
+use leptos_router::any_nested_route::IntoAnyNestedRoute;
 
 pub fn shell(options: LeptosOptions) -> impl IntoView {
     view! {
@@ -63,12 +74,30 @@ pub fn App() -> impl IntoView {
                         <Route path=path!("aprende") view=Aprende />
                         <Route path=path!("comunidad") view=Communities />
                         <Route path=path!("colaboradores") view=Contributors />
-                        <Route path=path!("eventos") view=Events />
                         <Route path=path!("blog") view=Blog />
+                        <ExperimentalRoutes />
                     </Routes>
                 </main>
             // <Footer />
             </Router>
         </ThemeProvider>
     }
+}
+
+#[cfg(feature = "events")]
+#[component]
+fn experimental_routes() -> impl MatchNestedRoutes + Clone  {
+    view!{
+        <ParentRoute path=path!("") view=Index>
+            <Route path=path!("eventos") view=Events />
+        </ParentRoute>
+    }
+    .into_inner()
+    .into_any_nested_route()
+}
+
+#[cfg(not(feature = "events"))]
+#[component]
+fn ExperimentalRoutes() -> impl MatchNestedRoutes + Clone  {
+    ().into_any_nested_route()
 }
