@@ -8,9 +8,9 @@ use leptos_router::any_nested_route::AnyNestedRoute;
 
 use leptos_router::{
     SsrMode, StaticSegment,
-    static_routes::StaticRoute,
     components::{Route, Router, Routes},
     path,
+    static_routes::StaticRoute,
 };
 
 use crate::{
@@ -72,10 +72,26 @@ pub fn App() -> impl IntoView {
                 <main>
                     <Header />
                     <Routes fallback=|| "Not found.">
-                        <Route path=StaticSegment("/") view=Index ssr=SsrMode::Static(StaticRoute::new()) />
-                        <Route path=path!("aprende") view=Aprende ssr=SsrMode::Static(StaticRoute::new()) />
-                        <Route path=path!("comunidad") view=Communities ssr=SsrMode::Static(StaticRoute::new()) />
-                        <Route path=path!("colaboradores") view=Contributors ssr=SsrMode::Static(StaticRoute::new()) />
+                        <Route
+                            path=StaticSegment("/")
+                            view=Index
+                            ssr=SsrMode::Static(StaticRoute::new())
+                        />
+                        <Route
+                            path=path!("aprende")
+                            view=Aprende
+                            ssr=SsrMode::Static(StaticRoute::new())
+                        />
+                        <Route
+                            path=path!("comunidad")
+                            view=Communities
+                            ssr=SsrMode::Static(StaticRoute::new())
+                        />
+                        <Route
+                            path=path!("colaboradores")
+                            view=Contributors
+                            ssr=SsrMode::Static(StaticRoute::new())
+                        />
                         <ExperimentalRoutes />
                     </Routes>
                 </main>
