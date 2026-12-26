@@ -37,7 +37,8 @@ jobs:
       - uses: cargo-bins/cargo-binstall@main
       - name: Install Cargo-Leptos
         run: cargo binstall --disable-telemetry --no-confirm cargo-leptos@0.3.2
-      
+      - name: Charge submodules
+        run: git submodule update --init --recursive
       - uses: pnpm/setup@v3
         with:
           version: 12
