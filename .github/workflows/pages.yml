@@ -54,6 +54,10 @@ jobs:
         env:
           COLLABORATORS_API_TOKEN: ${{ secrets.COLLABORATORS_API_TOKEN }}
         run: cargo make build
+      - name: Copy assets
+        run: cp -r assets dist/assets
+      - name: Verify build output
+        run: ls dist/index.html dist/pkg/leptos_start.wasm
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:

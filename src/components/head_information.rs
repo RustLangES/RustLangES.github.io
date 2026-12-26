@@ -6,7 +6,7 @@ use leptos_router::hooks::use_location;
 const ASSETS_FOLDER: &str = "./assets";
 
 #[cfg(not(debug_assertions))]
-const ASSTES_FOLDERS: &str = ".";
+const ASSETS_FOLDER: &str = ".";
 
 #[component]
 pub fn HeadInformation() -> impl IntoView {

@@ -7,6 +7,8 @@ use leptos_router::MatchNestedRoutes;
 use leptos_router::any_nested_route::AnyNestedRoute;
 
 use leptos_router::{
+    SsrMode, StaticSegment,
+    static_routes::StaticRoute,
     components::{Route, Router, Routes},
     path,
 };
@@ -70,10 +72,10 @@ pub fn App() -> impl IntoView {
                 <main>
                     <Header />
                     <Routes fallback=|| "Not found.">
-                        <Route path=path!("/") view=Index />
-                        <Route path=path!("aprende") view=Aprende />
-                        <Route path=path!("comunidad") view=Communities />
-                        <Route path=path!("colaboradores") view=Contributors />
+                        <Route path=StaticSegment("/") view=Index ssr=SsrMode::Static(StaticRoute::new()) />
+                        <Route path=path!("aprende") view=Aprende ssr=SsrMode::Static(StaticRoute::new()) />
+                        <Route path=path!("comunidad") view=Communities ssr=SsrMode::Static(StaticRoute::new()) />
+                        <Route path=path!("colaboradores") view=Contributors ssr=SsrMode::Static(StaticRoute::new()) />
                         <ExperimentalRoutes />
                     </Routes>
                 </main>
@@ -88,7 +90,7 @@ pub fn App() -> impl IntoView {
 fn experimental_routes() -> impl MatchNestedRoutes + Clone {
     view! {
         <ParentRoute path=path!("") view=Index>
-            <Route path=path!("eventos") view=Events />
+            <Route path=path!("eventos") view=Events ssr=SsrMode::Static(StaticRoute::new()) />
         </ParentRoute>
     }
     .into_inner()
