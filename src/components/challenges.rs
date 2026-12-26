@@ -1,5 +1,5 @@
 use leptos::prelude::*;
-use rustlanges_components::button::{Variant as ButtonVariant};
+use rustlanges_components::button::Variant as ButtonVariant;
 
 use crate::components::under_construction_button::UnderConstructionButton;
 

@@ -1,47 +1,14 @@
 use leptos::prelude::*;
-use rustlanges_components::{
-    avatar::Avatar,
-    button::{Variant as ButtonVariant, button_class},
-};
+use rustlanges_components::button::{Variant as ButtonVariant, button_class};
 
-use crate::{
-    components::{
-        community_project::CommunityProjectSection, contributors::Contributors, footer::Footer,
-        join_button::JoinButton, other_communities::OtherCommunities, why_rust::WhyRust,
-    },
-    models::GithubUser,
+use crate::components::{
+    community_avatars::CommunityAvatars, community_project::CommunityProjectSection,
+    contributors::Contributors, footer::Footer, join_button::JoinButton,
+    other_communities::OtherCommunities, why_rust::WhyRust,
 };
 
 #[component]
 pub fn Communities() -> impl IntoView {
-    let juanperas = GithubUser {
-        username: "juanperas",
-        avatar: "https://avatars.githubusercontent.com/u/136520331?u=7353ba372f09091049692d6e95f5a8cd8a42565f&v=4",
-    };
-    let apika = GithubUser {
-        username: "ApikaLucas",
-        avatar: "https://avatars.githubusercontent.com/u/70247585?u=513513290efb6dc162afc899646e8e0467cedfc2&v=4",
-    };
-    let sergio = GithubUser {
-        username: "Sergio",
-        avatar: "https://avatars.githubusercontent.com/u/56278796?u=9e3dac947b4fd3ca2f1a05024e083c64e4c69cfe&v=4",
-    };
-
-    let users = [
-        juanperas.clone(),
-        apika.clone(),
-        sergio.clone(),
-        juanperas.clone(),
-    ];
-
-    let avatars = users
-        .iter()
-        .skip(1)
-        .map(|user| {
-            view! { <Avatar class="-ml-4 border-black" url=user.avatar alt=user.username size=64 /> }
-        })
-        .collect_view();
-
     view! {
         <section>
             <div class="w-full h-[65dvh] rustlang-es-background dark:bg-[#F04906]  text-akira flex items-center justify-center">
@@ -87,15 +54,7 @@ pub fn Communities() -> impl IntoView {
                                     Rustáceos
                                 </h3>
                             </div>
-                            <div class="flex items-center justify-center ">
-                                <Avatar
-                                    class="border-black"
-                                    url=users[0].avatar
-                                    alt=users[0].username
-                                    size=64
-                                />
-                                {avatars}
-                            </div>
+                            <CommunityAvatars />
                         </div>
                     </div>
                 </div>
