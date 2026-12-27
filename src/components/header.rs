@@ -7,10 +7,10 @@ use crate::{
     context::theme_provider::{Theme, use_theme},
 };
 use leptos::prelude::*;
-use leptos_use::{use_media_query, use_window};
+use leptos_use::use_window;
 use rustlanges_components::{
     button::{Button, Variant},
-    icons::{Close, Menu, Moon, SunLine, SunMoon},
+    icons::{Close, Menu, Moon, SunLine},
 };
 
 #[island]
@@ -29,15 +29,14 @@ pub fn Header() -> impl IntoView {
     });
 
     let theme = use_theme();
-    let is_dark_preferred_signal = use_media_query("(prefers-color-scheme: dark)");
 
-    let logo = move || match theme.get() {
-        Theme::Dark => view! { <NewLogoRustDarkPageIcon size=60 /> }.into_any(),
-        Theme::Light => view! { <NewLogoRustLightPageIcon size=60 /> }.into_any(),
-        Theme::System if is_dark_preferred_signal() => {
-            view! { <NewLogoRustDarkPageIcon size=60 /> }.into_any()
-        }
-        Theme::System => view! { <NewLogoRustDarkPageIcon size=60 /> }.into_any(),
+    let logo = view! {
+        <span class="hidden dark:block">
+            <NewLogoRustDarkPageIcon size=60 />
+        </span>
+        <span class="block dark:hidden">
+            <NewLogoRustLightPageIcon size=60 />
+        </span>
     };
 
     let menu_handler = move |_| {
@@ -52,10 +51,12 @@ pub fn Header() -> impl IntoView {
         }
     };
 
-    let theme_switcher_icon = move || match theme() {
-        Theme::Dark => view! { <Moon /> }.into_any(),
-        Theme::Light => view! { <SunLine /> }.into_any(),
-        Theme::System => view! { <SunMoon /> }.into_any(),
+    let theme_switcher_icon = || {
+        view! {
+            <Moon class="hidden dark:block" />
+            <SunLine class="block dark:hidden" />
+        }
+        .into_any()
     };
 
     let active_link_class = move |link: &str| {
@@ -159,7 +160,7 @@ pub fn Header() -> impl IntoView {
                     <Button
                         variant=Variant::Icon
                         on_click=theme_handler
-                        icon=(move || theme_switcher_icon()).into_any()
+                        icon=theme_switcher_icon()
                     />
 
                     <div class="grid
@@ -197,7 +198,7 @@ pub fn Header() -> impl IntoView {
                     on:click=move |_| menu_open.set(false)
                 ></div>
                 <a href="/" class=move || active_link_class("/")>
-                    {move || logo()}
+                    {logo}
                 </a>
             </div>
             <div class="flex
@@ -260,7 +261,7 @@ pub fn Header() -> impl IntoView {
                         variant=Variant::Icon
                         class="hidden lg:flex"
                         on_click=theme_handler
-                        icon=(move || theme_switcher_icon()).into_any()
+                        icon=theme_switcher_icon()
                     />
                 </div>
             </div>

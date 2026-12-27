@@ -181,7 +181,7 @@ pub fn OurSponsorsSection() -> impl IntoView {
                 // arbritrary amount of bricks that looks good in each breakpoint.
                 <div
                     style="--brick: 38px 36px 34px 34px;"
-                    class="grid \
+                    class="grid max-[458px]:[zoom:0.8] max-[375px]:[zoom:0.67] \
                     grid-cols-[repeat(3,var(--brick))] \
                     sm:grid-cols-[repeat(4,var(--brick))] \
                     md:grid-cols-[repeat(5,var(--brick))] \
