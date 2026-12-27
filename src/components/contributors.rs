@@ -10,8 +10,8 @@ pub fn Contributors() -> impl IntoView {
         .take(6)
         .map(|c| {
             view! {
-                <div class="min-w-87.5 max-w-md h-full mt-5">
-                    <ContributorCard contributor=c class="min-w-87.5 max-w-md" />
+                <div class="min-w-40 max-w-md h-full mt-5">
+                    <ContributorCard contributor=c class="min-w-40 max-w-md" />
                 </div>
             }
         })

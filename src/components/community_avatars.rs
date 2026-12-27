@@ -28,10 +28,9 @@ pub fn CommunityAvatars() -> impl IntoView {
                     .map(|c| {
                         view! {
                             <Avatar
-                                class="-ml-4 first:ml-0 border-black"
+                                class="-ml-4 first:ml-0 border-black max-w-3xs size-10! md:size-20!"
                                 url=c.avatar
                                 alt=c.display_name()
-                                size=64
                             />
                         }
                     })
