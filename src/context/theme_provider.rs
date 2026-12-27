@@ -6,7 +6,7 @@ use leptos::{
     server::codee::string::JsonSerdeCodec,
     *,
 };
-use leptos_use::{use_cookie, use_media_query};
+use leptos_use::{UseCookieOptions, use_cookie_with_options, use_media_query};
 use serde::{Deserialize, Serialize};
 
 /// This enum can be cloned, copied, and compared for equality.
@@ -35,6 +35,8 @@ impl Display for Theme {
 
 /// Define a constant for the cookie key used to store the theme setting.
 const COOKIE_KEY: &str = "theme";
+
+pub const THEME_SCRIPT: &str = include_str!("../../assets/new/js/theme.js");
 
 /// Updates the class selector for the respective theme.
 /// This function is responsible for applying the correct CSS class to the HTML and body elements based on the current theme.
@@ -84,6 +86,8 @@ pub fn use_theme() -> RwSignal<Theme> {
     use_context::<RwSignal<Theme>>().expect("there should be a global theme state")
 }
 
+const COOKIE_MAX_AGE: i64 = 365 * 24 * 60 * 60 * 1000;
+
 /// The `ThemeProvider` component.
 ///
 /// This component provides a theme context to its children, allowing them to access and react to theme changes.
@@ -99,7 +103,12 @@ pub fn ThemeProvider(children: Children) -> impl IntoView {
 
     // Attempt to retrieve the theme from local storage
     let (theme_storage_state, set_theme_storage_state) =
-        use_cookie::<Theme, JsonSerdeCodec>(COOKIE_KEY);
+        use_cookie_with_options::<Theme, JsonSerdeCodec>(
+            COOKIE_KEY,
+            UseCookieOptions::default()
+                .max_age(COOKIE_MAX_AGE)
+                .path("/"),
+        );
 
     let theme_state = RwSignal::new(theme_storage_state.get_untracked().unwrap_or_default());
     provide_context(theme_state);

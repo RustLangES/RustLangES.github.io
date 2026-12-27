@@ -1,4 +1,4 @@
-use crate::context::theme_provider::ThemeProvider;
+use crate::context::theme_provider::{THEME_SCRIPT, ThemeProvider};
 use leptos::prelude::*;
 use leptos_meta::{MetaTags, provide_meta_context};
 #[cfg(not(feature = "events"))]
@@ -31,6 +31,7 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
             <head>
                 <meta charset="utf-8" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
+                <script>{THEME_SCRIPT}</script>
 
                 // <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fed7aa"/>
                 // <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181811"/>
