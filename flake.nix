@@ -38,6 +38,8 @@
             openssl
             pnpm
             cargo-make
+            wget
+            binaryen
           ];
         };
       }
