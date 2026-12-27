@@ -8,6 +8,61 @@ skip_crate_env_info = true
 [tasks.default]
 alias = "serve"
 
+[tasks.build]
+dependencies = ["prebuild"]
+command = "cargo"
+args = ["leptos", "serve", "-r", "--split"]
+
+[tasks.cargo-format]
+install_crate = "rustfmt"
+command = "cargo"
+args = ["fmt", "--all"]
+
+[tasks.check]
+script = '''
+cargo check --features ssr
+leptosfmt --check src
+cargo fmt --all --check
+cargo clippy --features ssr -- -D warnings
+'''
+
+[tasks.fmt]
+alias = "format"
+
+[tasks.fmt-all]
+script = '''
+leptosfmt src
+cargo fmt --all
+cargo clippy --fix --features ssr -- -D warnings
+'''
+
+[tasks.format]
+dependencies = ["cargo-format", "leptos-format"]
+
+[tasks.get-sitemap]
+command = "sh"
+args = [
+    "-c",
+    "rm -f assets/sitemap.xml && wget -S -P assets https://github.com/Phosphorus-M/sitemap-rustico/releases/download/latest/sitemap.xml",
+]
+
+[tasks.leptos-format]
+install_crate = "leptosfmt"
+command = "leptosfmt"
+args = ["src"]
+
+[tasks.prebuild]
+script_runner = "@shell"
+script = '''
+cp node_modules/@rustlanges/styles/dist/bundled.css bundled.css
+'''
+
+[tasks.serve]
+dependencies = ["prebuild"]
+command = "cargo"
+env = { LEPTOS_TAILWIND_VERSION = "v4.1.14" }
+args = ["leptos", "watch", "--features", "development", "--hot-reload"]
+
 [tasks.setup]
 dependencies = ["get-sitemap"]
 script = '''
@@ -18,57 +73,7 @@ cd styles && pnpm run build
 cd ../.. && pnpm run postinstall
 '''
 
-[tasks.cargo-format]
-install_crate = "rustfmt"
-command = "cargo"
-args = ["fmt", "--all"]
-
-[tasks.fmt-all]
+[tasks.update-gitsubmodule]
 script = '''
-leptosfmt src
-cargo fmt --all
-cargo clippy --fix --features ssr -- -D warnings
+git submodule update --remote
 '''
-
-[tasks.check]
-script = '''
-cargo check --features ssr
-leptosfmt --check src
-cargo fmt --all --check
-cargo clippy --features ssr -- -D warnings
-'''
-
-[tasks.leptos-format]
-install_crate = "leptosfmt"
-command = "leptosfmt"
-args = ["src"]
-
-[tasks.format]
-dependencies = ["cargo-format", "leptos-format"]
-
-[tasks.fmt]
-alias = "format"
-
-[tasks.get-sitemap]
-command = "sh"
-args = [
-    "-c",
-    "rm -f assets/sitemap.xml && wget -S -P assets https://github.com/Phosphorus-M/sitemap-rustico/releases/download/latest/sitemap.xml",
-]
-
-[tasks.prebuild]
-script_runner = "@shell"
-script = '''
-cp node_modules/@rustlanges/styles/dist/bundled.css bundled.css
-'''
-
-[tasks.build]
-dependencies = ["prebuild"]
-command = "cargo"
-args = ["leptos", "serve", "-r", "--split"]
-
-[tasks.serve]
-dependencies = ["prebuild"]
-command = "cargo"
-env = { LEPTOS_TAILWIND_VERSION="v4.1.14" }
-args = ["leptos", "watch", "--features", "development", "--hot-reload"]
