@@ -23,7 +23,7 @@ pub fn Communities() -> impl IntoView {
                             </p>
                             <p class="text-heading-2 font-heading-4 max-w-md">
                                 Un espacio donde <span class="font-bold">aprender</span>,
-                                <span class="font-bold">compartir</span> y
+                                <span class="font-bold">compartir</span>y
                                 <span class="font-bold">potenciar</span>
                                 tus habilidades en el lenguaje.
                             </p>
