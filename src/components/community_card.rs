@@ -18,8 +18,8 @@ pub fn CommunityCard(community: &'static CommunityItem) -> impl IntoView {
     };
 
     view! {
-        <div class="min-w-87.5 max-w-md h-full mt-5">
-            <Card class="min-w-87.5 max-w-md h-full p-4">
+        <div class="min-w-40 max-w-md h-full mt-5">
+            <Card class="min-w-40 max-w-md h-full p-4">
                 <div class="flex flex-col gap-4 justify-between h-full">
                     <div class="flex flex-col items-center gap-4  h-full justify-stretch p-2">
                         <div class="relative">

@@ -97,7 +97,7 @@ pub fn ResourceExplorer(children: Children) -> impl IntoView {
             <summary class="flex flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden py-2">
                 <span class="text-paragraph-1">"Todos"</span>
                 <span class="flex items-center justify-center size-9 rounded-full border border-black dark:border-light bg-light dark:bg-neutral-950 transition-transform group-open:rotate-180">
-                    <ArrowDown />
+                    <ArrowDown size=2 class="mt-1" />
                 </span>
             </summary>
 

@@ -12,18 +12,18 @@ pub fn Communities() -> impl IntoView {
     view! {
         <section>
             <div class="w-full h-[65dvh] rustlang-es-background dark:bg-[#F04906]  text-akira flex items-center justify-center">
-                <div class="container max-w-7xl  flex  flex-col-reverse md:flex-row items-center justify-center m-auto">
-                    <div class="flex flex-col justify-center gap-8 mx-auto">
-                        <div class="flex flex-col gap-2 justify-center not-md:items-center w-full text-center lg:text-left">
+                <div class="container max-w-7xl  flex  flex-col-reverse md:flex-row items-center justify-between m-auto">
+                    <div class="flex flex-col justify-center gap-8">
+                        <div class="flex flex-col gap-2 justify-center not-md:items-center w-full not-md:text-center lg:text-left">
                             <p class="uppercase text-h1 font-heading-1 text-akira font-bold text-primary-500 dark:text-primary-200">
                                 La comunidad
                             </p>
                             <p class="uppercase text-h1 font-heading-1 text-akira font-bold">
                                 de Rust en español
                             </p>
-                            <p class="text-heading-4 font-heading-4 max-w-md">
+                            <p class="text-heading-2 font-heading-4 max-w-md">
                                 Un espacio donde <span class="font-bold">aprender</span>,
-                                <span class="font-bold">compartir</span>y
+                                <span class="font-bold">compartir</span> y
                                 <span class="font-bold">potenciar</span>
                                 tus habilidades en el lenguaje.
                             </p>
@@ -39,10 +39,10 @@ pub fn Communities() -> impl IntoView {
                             />
                         </div>
                     </div>
-                    <div>
+                    <div class="flex flex-col justify-center items-center">
                         <img
                             src="/assets/new/images/comunidad-hero.png"
-                            alt=""
+                            alt="Comunidad de Ferris"
                             class="max-w-3xs lg:max-w-md"
                         />
                         <div class="flex flex-row justify-center items-center gap-8 mt-8">
